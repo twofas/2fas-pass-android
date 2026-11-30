@@ -4,7 +4,7 @@
  Project: 2FAS Pass App
  Locale: en-US, English (USA)
  Exported by: rafakob
- Exported at: Wed, 05 Aug 2026 12:00:21 -0700
+ Exported at: Mon, 30 Nov 2026 11:56:34 -0800
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_name">2FAS Pass</string>
@@ -760,7 +760,7 @@
     <string name="settings_2fas_open">Open 2FAS Auth</string>
     <string name="settings_2fas_get">Get 2FAS Auth</string>
     <string name="quick_setup_title">Quick setup</string>
-    <string name="quick_setup_subtitle">Personlize your security and usability preferences.</string>
+    <string name="quick_setup_subtitle">Personalize your security and usability preferences.</string>
     <string name="quick_setup_recommended">Recommended</string>
     <string name="quick_setup_autofill_title">AutoFill</string>
     <string name="quick_setup_autofill_description">Select 2FAS Pass to automatically fill in Item details in other apps.</string>
