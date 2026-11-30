@@ -13,16 +13,19 @@ import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -129,117 +132,132 @@ internal fun Content(
                     .weight(1f)
                     .fillMaxWidth(),
             ) { page ->
-                Column(
+                BoxWithConstraints(
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    val lottieHeight = maxHeight * 0.45f
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = ScreenPadding),
+                    ) {
+                        LottieAnimation(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(lottieHeight)
+                                .padding(horizontal = 24.dp)
+                                .clip(RoundedShape16)
+                                .background(MdtTheme.color.surfaceContainer),
+                            composition = when (page) {
+                                0 -> composition1
+                                1 -> composition2
+                                2 -> composition3
+                                else -> composition1
+                            },
+                            iterations = LottieConstants.IterateForever,
+                            alignment = Alignment.BottomCenter,
+                            renderMode = RenderMode.HARDWARE,
+                        )
+
+                        Space(24.dp)
+
+                        ScreenHeader(
+                            modifier = Modifier.fillMaxWidth(),
+                            title = when (page) {
+                                0 -> strings.onboardingWelcome1Title
+                                1 -> strings.onboardingWelcome2Title
+                                2 -> strings.onboardingWelcome3Title
+                                else -> ""
+                            },
+                            description = when (page) {
+                                0 -> strings.onboardingWelcome1Description
+                                1 -> strings.onboardingWelcome2Description
+                                2 -> strings.onboardingWelcome3Description
+                                else -> ""
+                            },
+                        )
+
+                        Space(24.dp)
+
+                        Features(
+                            modifier = Modifier.fillMaxWidth(),
+                            features = when (page) {
+                                0 -> listOf(
+                                    feature_security to strings.onboardingWelcome1Feature1,
+                                    feature_visibility_off to strings.onboardingWelcome1Feature2,
+                                    feature_person_off to strings.onboardingWelcome1Feature3,
+                                )
+
+                                1 -> listOf(
+                                    feature_all_inclusive to strings.onboardingWelcome2Feature1,
+                                    feature_share to strings.onboardingWelcome2Feature2,
+                                    feature_vpn_key_off to strings.onboardingWelcome2Feature3,
+                                )
+
+                                2 -> listOf(
+                                    feature_link to strings.onboardingWelcome3Feature1,
+                                    feature_phonelink_lock to strings.onboardingWelcome3Feature2,
+                                    feature_maze to strings.onboardingWelcome3Feature3,
+                                )
+
+                                else -> emptyList()
+                            },
+                        )
+                    }
+                }
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MdtTheme.color.background)
+                    .padding(top = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                ) {
+                    repeat(pagerState.pageCount) { iteration ->
+                        Box(
+                            modifier = Modifier
+                                .padding(4.dp)
+                                .clip(CircleShape)
+                                .background(
+                                    if (pagerState.currentPage == iteration) {
+                                        MdtTheme.color.primary
+                                    } else {
+                                        MdtTheme.color.surfaceContainerHighest
+                                    },
+                                )
+                                .size(8.dp),
+                        )
+                    }
+                }
+
+                Space(16.dp)
+
+                Button(
+                    text = strings.onboardingWelcomeCtaStart,
+                    onClick = onStartClick,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = ScreenPadding),
-                ) {
-                    LottieAnimation(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .fillMaxHeight(0.45f)
-                            .padding(horizontal = 24.dp)
-                            .clip(RoundedShape16)
-                            .background(MdtTheme.color.surfaceContainer),
-                        composition = when (page) {
-                            0 -> composition1
-                            1 -> composition2
-                            2 -> composition3
-                            else -> composition1
-                        },
-                        iterations = LottieConstants.IterateForever,
-                        alignment = Alignment.BottomCenter,
-                        renderMode = RenderMode.HARDWARE,
-                    )
+                )
 
-                    Space(24.dp)
+                Space(8.dp)
 
-                    ScreenHeader(
-                        modifier = Modifier.fillMaxWidth(),
-                        title = when (page) {
-                            0 -> strings.onboardingWelcome1Title
-                            1 -> strings.onboardingWelcome2Title
-                            2 -> strings.onboardingWelcome3Title
-                            else -> ""
-                        },
-                        description = when (page) {
-                            0 -> strings.onboardingWelcome1Description
-                            1 -> strings.onboardingWelcome2Description
-                            2 -> strings.onboardingWelcome3Description
-                            else -> ""
-                        },
-                    )
-
-                    Space(24.dp)
-
-                    Features(
-                        modifier = Modifier.fillMaxWidth(),
-                        features = when (page) {
-                            0 -> listOf(
-                                feature_security to strings.onboardingWelcome1Feature1,
-                                feature_visibility_off to strings.onboardingWelcome1Feature2,
-                                feature_person_off to strings.onboardingWelcome1Feature3,
-                            )
-
-                            1 -> listOf(
-                                feature_all_inclusive to strings.onboardingWelcome2Feature1,
-                                feature_share to strings.onboardingWelcome2Feature2,
-                                feature_vpn_key_off to strings.onboardingWelcome2Feature3,
-                            )
-
-                            2 -> listOf(
-                                feature_link to strings.onboardingWelcome3Feature1,
-                                feature_phonelink_lock to strings.onboardingWelcome3Feature2,
-                                feature_maze to strings.onboardingWelcome3Feature3,
-                            )
-
-                            else -> emptyList()
-                        },
-                    )
-                }
+                Button(
+                    text = strings.onboardingWelcomeCtaRestore,
+                    style = ButtonStyle.Text,
+                    onClick = onRestoreClick,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = ScreenPadding),
+                )
             }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                repeat(pagerState.pageCount) { iteration ->
-                    Box(
-                        modifier = Modifier
-                            .padding(4.dp)
-                            .clip(CircleShape)
-                            .background(
-                                if (pagerState.currentPage == iteration) {
-                                    MdtTheme.color.primary
-                                } else {
-                                    MdtTheme.color.surfaceContainerHighest
-                                },
-                            )
-                            .size(8.dp),
-                    )
-                }
-            }
-
-            Space(16.dp)
-
-            Button(
-                text = strings.onboardingWelcomeCtaStart,
-                onClick = onStartClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = ScreenPadding),
-            )
-
-            Space(8.dp)
-
-            Button(
-                text = strings.onboardingWelcomeCtaRestore,
-                style = ButtonStyle.Text,
-                onClick = onRestoreClick,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = ScreenPadding),
-            )
         }
     }
 }

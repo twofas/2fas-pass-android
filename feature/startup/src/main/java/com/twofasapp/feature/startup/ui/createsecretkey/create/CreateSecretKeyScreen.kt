@@ -15,7 +15,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -47,6 +46,7 @@ import com.airbnb.lottie.compose.rememberLottieComposition
 import com.twofasapp.core.design.MdtTheme
 import com.twofasapp.core.design.feature.headers.ScreenHeader
 import com.twofasapp.core.design.foundation.button.Button
+import com.twofasapp.core.design.foundation.layout.ScrollableCtaColumn
 import com.twofasapp.core.design.foundation.other.Space
 import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.topbar.TopAppBar
@@ -128,13 +128,20 @@ internal fun Content(
         topBar = { TopAppBar() },
     ) { padding ->
 
-        Column(
+        ScrollableCtaColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MdtTheme.color.background)
                 .padding(top = padding.calculateTopPadding(), bottom = ScreenPadding)
                 .padding(horizontal = ScreenPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
+            cta = {
+                Button(
+                    text = MdtLocale.strings.generateSecretKeyCta,
+                    modifier = Modifier.fillMaxWidth(),
+                    interactionSource = interactionSource,
+                )
+            },
         ) {
             ScreenHeader(
                 title = MdtLocale.strings.generateSecretKeyTitle,
@@ -168,12 +175,6 @@ internal fun Content(
             }
 
             Space(1f)
-
-            Button(
-                text = MdtLocale.strings.generateSecretKeyCta,
-                modifier = Modifier.fillMaxWidth(),
-                interactionSource = interactionSource,
-            )
         }
     }
 }
