@@ -83,8 +83,6 @@ internal class ForgotPasswordViewModel(
                 val masterKey = uri.getQueryParameter("master_key")?.decodeUrlParam()?.decodeBase64()
 
                 if (masterKey == null) {
-                    onError()
-
                     openState(
                         ForgotPasswordState.Error(
                             title = strings.forgotPasswordNoMasterKeyTitle,

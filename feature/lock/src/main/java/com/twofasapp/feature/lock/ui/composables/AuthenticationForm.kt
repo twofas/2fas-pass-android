@@ -189,7 +189,7 @@ fun AuthenticationForm(
                 modifier = Modifier.fillMaxWidth(),
                 style = ButtonStyle.Text,
                 text = strings.lockScreenForgotPasswordCta,
-                enabled = loading.not() && enabled,
+                enabled = loading.not(),
                 loading = false,
                 onClick = {
                     focusManager.clearFocus(true)
