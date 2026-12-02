@@ -8,7 +8,6 @@
 
 package com.twofasapp.feature.importvault.ui.states
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
@@ -28,6 +27,7 @@ import com.twofasapp.core.design.MdtIcons
 import com.twofasapp.core.design.MdtTheme
 import com.twofasapp.core.design.feature.headers.ScreenHeader
 import com.twofasapp.core.design.foundation.button.Button
+import com.twofasapp.core.design.foundation.layout.ScrollableCtaColumn
 import com.twofasapp.core.design.foundation.other.Space
 import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.textfield.SecretField
@@ -44,9 +44,18 @@ fun MasterPasswordState(
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
 
-    Column(
+    ScrollableCtaColumn(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
+        cta = {
+            Button(
+                text = MdtLocale.strings.commonContinue,
+                loading = loading,
+                enabled = password.isNotBlank(),
+                modifier = Modifier.fillMaxWidth(),
+                onClick = { onCheckPassword(password) },
+            )
+        },
     ) {
         ScreenHeader(
             title = MdtLocale.strings.restoreMasterPasswordTitle,
@@ -74,16 +83,6 @@ fun MasterPasswordState(
                     onToggle = { passwordVisible = passwordVisible.not() },
                 )
             },
-        )
-
-        Space(1f)
-
-        Button(
-            text = MdtLocale.strings.commonContinue,
-            loading = loading,
-            enabled = password.isNotBlank(),
-            modifier = Modifier.fillMaxWidth(),
-            onClick = { onCheckPassword(password) },
         )
     }
 }

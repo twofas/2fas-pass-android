@@ -8,7 +8,6 @@
 
 package com.twofasapp.feature.importvault.ui.states
 
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -19,7 +18,7 @@ import com.twofasapp.core.design.MdtIcons
 import com.twofasapp.core.design.MdtTheme
 import com.twofasapp.core.design.feature.headers.ScreenHeader
 import com.twofasapp.core.design.foundation.button.Button
-import com.twofasapp.core.design.foundation.other.Space
+import com.twofasapp.core.design.foundation.layout.ScrollableCtaColumn
 import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.locale.MdtLocale
 
@@ -29,23 +28,22 @@ fun ErrorState(
     text: String,
     onCtaClick: () -> Unit = {},
 ) {
-    Column(
+    ScrollableCtaColumn(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
+        cta = {
+            Button(
+                text = MdtLocale.strings.commonTryAgain,
+                modifier = Modifier.fillMaxWidth(),
+                onClick = onCtaClick,
+            )
+        },
     ) {
         ScreenHeader(
             title = title,
             description = text,
             icon = MdtIcons.Error,
             iconTint = MdtTheme.color.primary,
-        )
-
-        Space(1f)
-
-        Button(
-            text = MdtLocale.strings.commonTryAgain,
-            modifier = Modifier.fillMaxWidth(),
-            onClick = onCtaClick,
         )
     }
 }

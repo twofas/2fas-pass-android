@@ -11,7 +11,6 @@ package com.twofasapp.feature.startup.ui.vaultsetup.halfway
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -31,6 +30,7 @@ import com.twofasapp.core.design.MdtTheme
 import com.twofasapp.core.design.anim.AnimatedFadeVisibility
 import com.twofasapp.core.design.feature.headers.ScreenHeader
 import com.twofasapp.core.design.foundation.button.Button
+import com.twofasapp.core.design.foundation.layout.ScrollableCtaColumn
 import com.twofasapp.core.design.foundation.other.Space
 import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.topbar.TopAppBar
@@ -65,13 +65,26 @@ internal fun Content(
         topBar = { TopAppBar() },
     ) { padding ->
 
-        Column(
+        ScrollableCtaColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MdtTheme.color.background)
                 .padding(top = padding.calculateTopPadding(), bottom = ScreenPadding)
                 .padding(horizontal = ScreenPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
+            cta = {
+                AnimatedFadeVisibility(
+                    visible = ctaVisible,
+                    modifier = Modifier.fillMaxWidth(),
+                    enter = fadeIn(tween(400)),
+                ) {
+                    Button(
+                        text = MdtLocale.strings.commonContinue,
+                        onClick = onCtaClick,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            },
         ) {
             ScreenHeader(
                 title = MdtLocale.strings.setupVaultHalfWayTitle,
@@ -85,20 +98,6 @@ internal fun Content(
                 modifier = Modifier.fillMaxWidth(),
                 state = VaultSetupProgressState.HalfWay,
             )
-
-            Space(1f)
-
-            AnimatedFadeVisibility(
-                visible = ctaVisible,
-                modifier = Modifier.fillMaxWidth(),
-                enter = fadeIn(tween(400)),
-            ) {
-                Button(
-                    text = MdtLocale.strings.commonContinue,
-                    onClick = onCtaClick,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-            }
         }
     }
 }

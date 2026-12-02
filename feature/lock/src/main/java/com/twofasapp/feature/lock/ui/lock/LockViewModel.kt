@@ -99,14 +99,22 @@ internal class LockViewModel(
                     }
 
                     val lockoutDuration = failedAppUnlocks.lockoutDuration
-                    val lockoutUntil = failedAppUnlocks.lastFailedAttemptSinceBoot + lockoutDuration
-                    val isLockoutElapsed = lockoutUntil - timeProvider.systemElapsedTime() <= 0
+                    val now = timeProvider.systemElapsedTime()
+                    val elapsedSinceLastAttempt = now - failedAppUnlocks.lastFailedAttemptSinceBoot
+                    val lockoutTimeLeft = lockoutDuration - elapsedSinceLastAttempt
 
-                    if (lockoutDuration > 0 && isLockoutElapsed.not()) {
+                    val isLocked = when {
+                        lockoutDuration == 0L -> false // No lockout yet
+                        elapsedSinceLastAttempt < 0 -> false // User restarted device
+                        lockoutTimeLeft <= 0 -> false // Lockout elapsed
+                        else -> true
+                    }
+
+                    if (isLocked) {
                         uiState.update {
                             it.copy(
                                 locked = true,
-                                passwordError = strings.lockScreenTryAgainIn.format(formatMillisCountdown(lockoutUntil - timeProvider.systemElapsedTime())),
+                                passwordError = strings.lockScreenTryAgainIn.format(formatMillisCountdown(lockoutTimeLeft)),
                             )
                         }
                     } else {

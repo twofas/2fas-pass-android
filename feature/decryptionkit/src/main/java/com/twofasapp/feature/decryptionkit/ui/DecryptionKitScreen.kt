@@ -41,6 +41,7 @@ import com.twofasapp.core.design.foundation.button.IconButton
 import com.twofasapp.core.design.foundation.checked.Switch
 import com.twofasapp.core.design.foundation.dialog.ConfirmDialog
 import com.twofasapp.core.design.foundation.layout.ActionsRow
+import com.twofasapp.core.design.foundation.layout.ScrollableCtaColumn
 import com.twofasapp.core.design.foundation.other.Space
 import com.twofasapp.core.design.foundation.preview.PreviewTheme
 import com.twofasapp.core.design.foundation.text.TextIcon
@@ -83,13 +84,21 @@ fun DecryptionKitScreen(
             )
         },
     ) { padding ->
-        Column(
+        ScrollableCtaColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MdtTheme.color.background)
                 .padding(top = padding.calculateTopPadding(), bottom = ScreenPadding)
                 .padding(horizontal = ScreenPadding),
             horizontalAlignment = Alignment.CenterHorizontally,
+            cta = {
+                Button(
+                    text = MdtLocale.strings.decryptionKitCta,
+                    onClick = { showSaveModal = true },
+                    enabled = noticeChecked,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            },
         ) {
             ScreenHeader(
                 title = screenHeaderTitle,
@@ -178,14 +187,7 @@ fun DecryptionKitScreen(
                 )
             }
 
-            Space(16.dp)
-
-            Button(
-                text = MdtLocale.strings.decryptionKitCta,
-                onClick = { showSaveModal = true },
-                enabled = noticeChecked,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Space(8.dp)
         }
     }
 

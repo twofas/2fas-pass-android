@@ -25,8 +25,8 @@ android {
 
     defaultConfig {
         applicationId = "com.twofasapp.pass"
-        versionName = "1.11.1"
-        versionCode = 41
+        versionName = "1.12.0"
+        versionCode = 42
     }
 
     ksp {

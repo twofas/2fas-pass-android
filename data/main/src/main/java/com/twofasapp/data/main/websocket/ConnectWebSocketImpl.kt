@@ -169,9 +169,18 @@ internal class ConnectWebSocketImpl(
                                             },
                                         )
 
+                                        val fcmToken = try {
+                                            pushTokenProvider.provide()
+                                        } catch (e: CancellationException) {
+                                            throw e
+                                        } catch (e: Exception) {
+                                            Flog.persist("ExtensionConnect", "FCM token unavailable, sending empty token (${e.message})")
+                                            ""
+                                        }
+
                                         val fcmTokenEnc = encrypt(
                                             key = dataKey,
-                                            data = pushTokenProvider.provide(),
+                                            data = fcmToken,
                                         )
 
                                         val expirationDateEnc = when (val plan = purchasesRepository.getSubscriptionPlan()) {
